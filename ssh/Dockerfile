@@ -27,7 +27,7 @@ RUN \
         json-c-dev=0.18-r1 \
         libffi-dev=3.8.2-r0 \
         libuv-dev=1.52.1-r0 \
-        openssl-dev=3.5.9-r1 \
+        openssl-dev=3.5.10-r0 \
         python3-dev=3.14.10-r2 \
         zlib-dev=1.4-r0 \
     \
@@ -65,7 +65,7 @@ RUN \
         nmap=7.99-r0 \
         nmap-ncat=7.99-r0 \
         openssh=10.3_p1-r2 \
-        openssl=3.5.9-r1 \
+        openssl=3.5.10-r0 \
         procps-ng=4.0.6-r0 \
         pwgen=2.08-r3 \
         pulseaudio-utils=17.0-r7 \
