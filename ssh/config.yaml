@@ -59,6 +59,7 @@ options:
     username: hassio
     password: ""
     authorized_keys: []
+    trusted_user_ca_keys: []
     sftp: false
     compatibility_mode: false
     allow_agent_forwarding: false
@@ -74,6 +75,8 @@ schema:
     username: str
     password: password
     authorized_keys:
+      - str
+    trusted_user_ca_keys:
       - str
     sftp: bool
     compatibility_mode: bool
