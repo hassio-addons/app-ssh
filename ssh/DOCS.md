@@ -65,7 +65,8 @@ comparison to installing any other Home Assistant app.
    [![Open this app in your Home Assistant instance.][addon-badge]][addon]
 
 1. Click the "Install" button to install the app.
-1. Configure the `username` and `password`/`authorized_keys` options.
+1. Configure the `username` and at least one of `password`, `authorized_keys`,
+   or `trusted_user_ca_keys`.
 1. Start the "Advanced SSH & Web Terminal" app.
 1. Check the logs of the "Advanced SSH & Web Terminal" app to see if everything
    went well.
@@ -154,6 +155,17 @@ about using public/private key pairs and how to create them.
 
 **Note**: _Please ensure the keys are specified as a list by pasting within the
 `[]` comma delimited._
+
+#### Option `ssh`: `trusted_user_ca_keys`
+
+Add one or more public keys of the SSH certificate authorities (CAs) you trust
+to use with authentication.
+
+Check out ["If you’re not using SSH certificates you’re doing SSH wrong"](https://smallstep.com/blog/use-ssh-certificates/) for information on what SSH certificates are,
+how to create them, and how they compare to regular public/private key pairs.
+
+**Note**: _Please ensure the keys are specified as a list by pasting within the
+`[]` comma delimited, and are in OpenSSH public key format._
 
 #### Option `ssh`: `sftp`
 
