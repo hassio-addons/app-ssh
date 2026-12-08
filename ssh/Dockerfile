@@ -74,7 +74,7 @@ RUN \
         rsync=3.5.2-r1 \
         screen=5.0.3-r0 \
         smartmontools=7.5-r0 \
-        sqlite=3.53.4-r0 \
+        sqlite=3.54.1-r0 \
         sudo=1.9.17_p2-r2 \
         tcpdump=4.99.6-r1 \
         tmux=3.7c-r0 \
