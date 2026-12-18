@@ -112,7 +112,8 @@ if bashio::config.has_value 'packages'; then
         bashio::log.warning \
             'Failed updating the Alpine package indexes, is the network up?'
         bashio::log.warning \
-            'Skipping installation of custom packages so access stays available.'
+            'Installing the custom packages in the background once it is.'
+        touch /run/packages-pending
     fi
 fi
 

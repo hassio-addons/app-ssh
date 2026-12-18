@@ -231,9 +231,10 @@ packages:
 ```
 
 This installs the packages on every start, so they are always available when
-you log in. Note that package names are not always the same as the command
-they provide (for example, the `ncat` command comes from the `nmap-ncat`
-package).
+you log in. If the network is not up yet when the app starts, the packages are
+installed in the background as soon as it is. Note that package names are not
+always the same as the command they provide (for example, the `ncat` command
+comes from the `nmap-ncat` package).
 
 **Note**: _Adding many packages will result in a longer start-up
 time for the app._
