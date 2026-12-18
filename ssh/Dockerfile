@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -22,9 +22,9 @@ RUN \
     apk add --no-cache --virtual .build-dependencies \
         bsd-compat-headers=0.7.2-r6 \
         build-base=0.5-r4 \
-        cmake=4.2.3-r0 \
-        docker=29.9.3-r1 \
-        json-c-dev=0.18-r1 \
+        cmake=4.3.4-r0 \
+        docker=29.10.2-r0 \
+        json-c-dev=0.19-r1 \
         libffi-dev=3.8.3-r0 \
         libuv-dev=1.52.1-r0 \
         openssl-dev=3.5.10-r0 \
@@ -33,57 +33,57 @@ RUN \
     \
     && apk add --no-cache \
         ack=3.10.0-r0 \
-        alsa-plugins-pulse=1.2.12-r2 \
-        alsa-utils=1.2.15.2-r1 \
+        alsa-plugins-pulse=1.2.12-r3 \
+        alsa-utils=1.2.16-r0 \
         awake=1.0-r13 \
-        bash-completion=2.17.0-r1 \
-        bind-tools=9.20.30-r0 \
-        bluez=5.86-r2 \
+        bash-completion=2.18.0-r0 \
+        bind-tools=9.20.30-r1 \
+        bluez=5.88-r0 \
         colordiff=1.0.22-r0 \
-        docker-bash-completion=29.9.3-r1 \
-        docker-zsh-completion=29.9.3-r1 \
-        gcompat=1.1.0-r4 \
-        git=2.54.1-r0 \
+        docker-bash-completion=29.10.2-r0 \
+        docker-zsh-completion=29.10.2-r0 \
+        gcompat=1.1.0-r5 \
+        git=2.56.1-r0 \
         htop=3.5.3-r0 \
-        iproute2=7.0.0-r0 \
-        json-c=0.18-r1 \
-        libltdl=2.6.0-r1 \
-        libstdc++=15.2.0-r5 \
+        iproute2=7.3.0-r0 \
+        json-c=0.19-r1 \
+        libltdl=2.6.2-r1 \
+        libstdc++=15.2.0-r9 \
         libuv=1.52.1-r0 \
         libxml2-utils=2.13.9-r5 \
-        lsblk=2.42.3-r1 \
+        lsblk=2.42.4-r3 \
         mariadb-client=11.8.10-r0 \
         mc=4.8.33-r3 \
-        mosh=1.4.0-r18 \
-        mosquitto-clients=2.1.2-r1 \
-        mtr=0.96-r2 \
+        mosh=1.4.0-r21 \
+        mosquitto-clients=2.1.4-r0 \
+        mtr=0.96-r3 \
         nano-syntax=9.4-r0 \
         nano=9.4-r0 \
         ncdu=1.22-r2 \
-        ncurses=6.6_p20260516-r0 \
-        neovim=0.12.2-r0 \
-        nmap=7.99-r0 \
-        nmap-ncat=7.99-r0 \
-        openssh=10.3_p1-r2 \
+        ncurses=6.6_p20261114-r0 \
+        neovim=0.12.2-r1 \
+        nmap=7.992-r0 \
+        nmap-ncat=7.992-r0 \
+        openssh=10.6_p2-r0 \
         openssl=3.5.10-r0 \
-        procps-ng=4.0.6-r0 \
+        procps-ng=4.0.7-r2 \
         pwgen=2.08-r3 \
-        pulseaudio-utils=17.0-r7 \
-        py3-pip=26.1.2-r1 \
+        pulseaudio-utils=17.0-r10 \
+        py3-pip=26.2.1-r1 \
         python3=3.14.11-r0 \
         rsync=3.5.2-r1 \
         screen=5.0.3-r0 \
         smartmontools=7.5-r0 \
         sqlite=3.54.1-r1 \
-        sudo=1.9.17_p2-r2 \
-        tcpdump=4.99.6-r1 \
-        tmux=3.7c-r0 \
+        sudo=1.9.17_p2-r4 \
+        tcpdump=4.99.7-r0 \
+        tmux=3.8a-r0 \
         ttyd=1.7.7-r0 \
         wget=1.25.0-r3 \
         zip=3.0-r13 \
         zsh-autosuggestions=0.7.1-r0 \
         zsh-syntax-highlighting=0.8.0-r1 \
-        zsh=5.9-r7 \
+        zsh=5.9.2-r0 \
     \
     && git clone --depth 1 \
         https://github.com/robbyrussell/oh-my-zsh.git ~/.oh-my-zsh \
