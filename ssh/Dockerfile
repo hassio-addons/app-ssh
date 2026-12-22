@@ -72,7 +72,7 @@ RUN \
         py3-pip=26.1.2-r1 \
         python3=3.14.11-r0 \
         rsync=3.5.2-r1 \
-        screen=5.0.3-r0 \
+        screen=5.0.4-r0 \
         smartmontools=7.5-r0 \
         sqlite=3.54.1-r1 \
         sudo=1.9.17_p2-r2 \
