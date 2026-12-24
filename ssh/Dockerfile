@@ -1,4 +1,4 @@
-ARG BUILD_FROM=ghcr.io/hassio-addons/base:21.1.0
+ARG BUILD_FROM=ghcr.io/hassio-addons/base:22.0.0
 # hadolint ignore=DL3006
 FROM ${BUILD_FROM}
 
@@ -64,7 +64,7 @@ RUN \
         neovim=0.12.2-r0 \
         nmap=7.99-r0 \
         nmap-ncat=7.99-r0 \
-        openssh=10.3_p1-r2 \
+        openssh=10.6_p2-r1 \
         openssl=3.5.10-r0 \
         procps-ng=4.0.6-r0 \
         pwgen=2.08-r3 \
