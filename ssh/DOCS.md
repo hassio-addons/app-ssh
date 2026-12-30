@@ -144,10 +144,16 @@ Sets the password to log in with. Leaving it empty disables authenticating with
 a password. Using public key authentication instead of password authentication
 is highly recommended from a security point of view.
 
+**Note**: _When at least one valid key is set in the `authorized_keys` option,
+password authentication is disabled and this option is ignored. The password
+is only used when no valid authorized keys are configured._
+
 #### Option `ssh` `authorized_keys`
 
 Add one or more public keys to your SSH server to use with authentication.
-This is the recommended over setting a password.
+This is the recommended over setting a password. Once a valid key is set here,
+logging in with a password is no longer possible, even when the `password`
+option is set.
 
 Please take a look at the awesome [documentation created by GitHub][github-ssh]
 about using public/private key pairs and how to create them.

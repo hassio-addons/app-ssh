@@ -68,16 +68,6 @@ then
     bashio::exit.nok
 fi
 
-# Warn about password login
-if bashio::config.has_value 'ssh.password'; then
-    bashio::log.warning
-    bashio::log.warning \
-        'Logging in with a SSH password is security wise, a bad idea!'
-    bashio::log.warning 'Please, consider using a public/private key pair.'
-    bashio::log.warning 'What is this? https://kb.iu.edu/d/aews'
-    bashio::log.warning
-fi
-
 # Generate host keys
 if ! bashio::fs.file_exists "${SSH_HOST_RSA_KEY}"; then
     bashio::log.notice 'RSA host key missing, generating one...'
@@ -147,11 +137,37 @@ else
         || bashio::exit.nok 'Failed opening SSH for the root user'
 fi
 
-# Enable password authentication when password is set
+# Enable password authentication when password is set, unless at least one
+# usable authorized key is configured. ssh-keygen only succeeds when it can
+# read a valid public key, so empty or malformed entries keep the password.
 if bashio::config.has_value 'ssh.password'; then
-    sed -i "s/PasswordAuthentication.*/PasswordAuthentication\\ yes/" \
-        "${SSH_CONFIG_PATH}" \
-          || bashio::exit.nok 'Failed to setup SSH password authentication'
+    if ssh-keygen -l -f "${SSH_AUTHORIZED_KEYS_PATH}" > /dev/null 2>&1; then
+        bashio::log.warning
+        bashio::log.warning 'Both a password and authorized keys are set.'
+        bashio::log.warning 'Password authentication is disabled, only the'
+        bashio::log.warning 'authorized keys can be used to log in.'
+        bashio::log.warning
+        bashio::log.warning \
+            'Remove the "ssh.password" option to hide this message.'
+        bashio::log.warning
+    else
+        if bashio::config.has_value 'ssh.authorized_keys'; then
+            bashio::log.warning
+            bashio::log.warning 'None of the authorized keys are valid public'
+            bashio::log.warning 'keys, so password authentication stays enabled.'
+        fi
+
+        bashio::log.warning
+        bashio::log.warning \
+            'Logging in with a SSH password is security wise, a bad idea!'
+        bashio::log.warning 'Please, consider using a public/private key pair.'
+        bashio::log.warning 'What is this? https://kb.iu.edu/d/aews'
+        bashio::log.warning
+
+        sed -i "s/PasswordAuthentication.*/PasswordAuthentication\\ yes/" \
+            "${SSH_CONFIG_PATH}" \
+              || bashio::exit.nok 'Failed to setup SSH password authentication'
+    fi
 fi
 
 # This enabled less strict ciphers, macs, and keyx.
