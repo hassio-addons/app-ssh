@@ -77,7 +77,7 @@ RUN \
         sqlite=3.54.1-r2 \
         sudo=1.9.17_p2-r4 \
         tcpdump=4.99.7-r0 \
-        tmux=3.8a-r0 \
+        tmux=3.8b-r0 \
         ttyd=1.7.7-r0 \
         wget=1.25.0-r3 \
         zip=3.0-r13 \
