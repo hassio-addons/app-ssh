@@ -40,7 +40,7 @@ fi
 # We require either a password, an authorized key, or a trusted CA key
 if bashio::config.is_empty 'ssh.authorized_keys' \
     && bashio::config.is_empty 'ssh.trusted_user_ca_keys' \
-    && bashio::config.is_empty 'ssh.password';
+    && bashio::config.is_empty 'ssh.password'
 then
     bashio::log.fatal
     bashio::log.fatal 'Configuration of this app is incomplete.'
@@ -58,7 +58,7 @@ fi
 
 # SFTP only works if the user is root
 if bashio::config.true 'ssh.sftp' \
-    && ! bashio::config.equals 'ssh.username' 'root';
+    && ! bashio::config.equals 'ssh.username' 'root'
 then
     bashio::log.fatal
     bashio::log.fatal 'You have enabled SFTP using the "ssh.sftp" app'
@@ -164,7 +164,7 @@ fi
 if bashio::config.has_value 'ssh.password'; then
     sed -i "s/PasswordAuthentication.*/PasswordAuthentication\\ yes/" \
         "${SSH_CONFIG_PATH}" \
-          || bashio::exit.nok 'Failed to setup SSH password authentication'
+        || bashio::exit.nok 'Failed to setup SSH password authentication'
 fi
 
 # This enabled less strict ciphers, macs, and keyx.
@@ -181,19 +181,19 @@ fi
 if bashio::config.true 'ssh.allow_agent_forwarding'; then
     sed -i "s/AllowAgentForwarding.*/AllowAgentForwarding\\ yes/" \
         "${SSH_CONFIG_PATH}" \
-          || bashio::exit.nok 'Failed to setup SSH Agent Forwarding'
+        || bashio::exit.nok 'Failed to setup SSH Agent Forwarding'
 fi
 
 # Allow remote port forwarding
 if bashio::config.true 'ssh.allow_remote_port_forwarding'; then
     sed -i "s/GatewayPorts.*/GatewayPorts\\ yes/" \
         "${SSH_CONFIG_PATH}" \
-          || bashio::exit.nok 'Failed to setup remote port forwarding'
+        || bashio::exit.nok 'Failed to setup remote port forwarding'
 fi
 
-# Allow TCP forewarding
+# Allow TCP forwarding
 if bashio::config.true 'ssh.allow_tcp_forwarding'; then
     sed -i "s/AllowTcpForwarding.*/AllowTcpForwarding\\ yes/" \
         "${SSH_CONFIG_PATH}" \
-          || bashio::exit.nok 'Failed to setup SSH TCP Forwarding'
+        || bashio::exit.nok 'Failed to setup SSH TCP Forwarding'
 fi

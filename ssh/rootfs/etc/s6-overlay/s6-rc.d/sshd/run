@@ -14,7 +14,7 @@ options+=(-e)
 
 # Enable debug mode on the SSH daemon
 if bashio::debug; then
-  options+=(-d)
+    options+=(-d)
 fi
 
 # Start the SSH daemon
