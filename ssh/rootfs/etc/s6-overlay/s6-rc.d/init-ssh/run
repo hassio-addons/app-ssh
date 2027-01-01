@@ -6,6 +6,7 @@
 # ==============================================================================
 readonly SSH_AUTHORIZED_KEYS_PATH=/etc/ssh/authorized_keys
 readonly SSH_CONFIG_PATH=/etc/ssh/sshd_config
+readonly SSH_TRUSTED_USER_CA_KEYS_PATH=/etc/ssh/trusted_user_ca_keys
 readonly SSH_HOST_ED25519_KEY=/data/ssh_host_ed25519_key
 readonly SSH_HOST_RSA_KEY=/data/ssh_host_rsa_key
 declare password
@@ -36,19 +37,21 @@ if bashio::config.equals 'ssh.username' 'root' \
     bashio::log.warning
 fi
 
-# We require at least a password or an authorized key
+# We require either a password, an authorized key, or a trusted CA key
 if bashio::config.is_empty 'ssh.authorized_keys' \
+    && bashio::config.is_empty 'ssh.trusted_user_ca_keys' \
     && bashio::config.is_empty 'ssh.password';
 then
     bashio::log.fatal
     bashio::log.fatal 'Configuration of this app is incomplete.'
     bashio::log.fatal
-    bashio::log.fatal 'Please be sure to set at least an SSH password'
-    bashio::log.fatal 'or at least one authorized key!'
+    bashio::log.fatal 'Please be sure to set either an SSH password'
+    bashio::log.fatal ', one authorized key, or one trusted CA key!'
     bashio::log.fatal
-    bashio::log.fatal 'You can configure this using the "ssh.password"'
-    bashio::log.fatal 'or the "ssh.authorized_keys" option in the'
-    bashio::log.fatal 'app configuration.'
+    bashio::log.fatal 'You can configure this using the respective'
+    bashio::log.fatal '"ssh.password", "ssh.authorized_keys", or'
+    bashio::log.fatal '"ssh.trusted_user_ca_keys" options in'
+    bashio::log.fatal 'the app configuration.'
     bashio::log.fatal
     bashio::exit.nok
 fi
@@ -126,6 +129,16 @@ if bashio::config.has_value 'ssh.authorized_keys'; then
     while read -r key; do
         echo "${key}" >> "${SSH_AUTHORIZED_KEYS_PATH}"
     done <<< "$(bashio::config 'ssh.authorized_keys')"
+fi
+
+if bashio::config.has_value 'ssh.trusted_user_ca_keys'; then
+    bashio::config 'ssh.trusted_user_ca_keys' > "${SSH_TRUSTED_USER_CA_KEYS_PATH}" \
+        || bashio::exit.nok 'Failed writing trusted user CA keys'
+    if ! ssh-keygen -l -f "${SSH_TRUSTED_USER_CA_KEYS_PATH}" > /dev/null; then
+        bashio::exit.nok 'No valid public keys found in ssh.trusted_user_ca_keys'
+    fi
+    printf '\nTrustedUserCAKeys %s\n' "${SSH_TRUSTED_USER_CA_KEYS_PATH}" >> "${SSH_CONFIG_PATH}" \
+        || bashio::exit.nok 'Failed configuring trusted user CA keys'
 fi
 
 # Port
