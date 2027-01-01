@@ -1,0 +1,22 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+# ==============================================================================
+# Home Assistant Community App: Advanced SSH & Web Terminal
+# Installs the custom packages once the network is up, if it was not at start
+# ==============================================================================
+if bashio::fs.file_exists '/run/packages-pending'; then
+    until apk update > /dev/null 2>&1; do
+        sleep 30
+    done
+
+    for package in $(bashio::config 'packages'); do
+        apk add "$package" \
+            || bashio::log.warning "Failed installing package ${package}"
+    done
+
+    rm -f /run/packages-pending
+    bashio::log.info 'Finished installing the custom packages'
+fi
+
+# Nothing left to do, so do not start this service again
+exec s6-svc -O .
