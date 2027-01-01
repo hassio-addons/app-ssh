@@ -43,10 +43,10 @@ privileged:
 devices:
   - /dev/mem
 map:
-  - addons:rw
-  - all_addon_configs:rw
+  - all_app_configs:rw
   - backup:rw
   - homeassistant_config:rw
+  - local_apps:rw
   - media:rw
   - share:rw
   - ssl:rw
@@ -67,6 +67,7 @@ options:
     allow_tcp_forwarding: false
   zsh: true
   share_sessions: false
+  legacy_paths: true
   packages: []
   init_commands: []
 schema:
@@ -85,6 +86,7 @@ schema:
     allow_tcp_forwarding: bool
   zsh: bool
   share_sessions: bool
+  legacy_paths: bool
   packages:
     - str
   init_commands:
