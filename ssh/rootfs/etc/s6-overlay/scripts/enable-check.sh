@@ -1,7 +1,7 @@
 #!/command/with-contenv bashio
 # shellcheck shell=bash
 # ==============================================================================
-# Enable optional services based on the add-on configuration
+# Enable optional services based on the app configuration
 # ==============================================================================
 
 # Disable the SSH daemon when no SSH port is exposed
