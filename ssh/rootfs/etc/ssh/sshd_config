@@ -7,7 +7,7 @@ ClientAliveInterval 600
 ClientAliveCountMax 3
 UseDNS no
 
-# Loggin
+# Logging
 # ===================
 SyslogFacility AUTH
 LogLevel VERBOSE
