@@ -12,9 +12,10 @@ bashio::log.info 'Starting the SSH daemon...'
 options+=(-D)
 options+=(-e)
 
-# Enable debug mode on the SSH daemon
+# Show more details when debugging. This doesn't use the debug mode of the SSH
+# daemon, as that one stops after the first connection.
 if bashio::debug; then
-    options+=(-d)
+    options+=(-o LogLevel=DEBUG)
 fi
 
 # Start the SSH daemon
