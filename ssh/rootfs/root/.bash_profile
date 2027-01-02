@@ -1,3 +1,3 @@
-if [[ -z "$TMUX" ]]; then
+if [[ -z "$TMUX" ]] && [[ $- == *i* ]]; then
   exec tmux -u new -A -s homeassistant bash -l
 fi
