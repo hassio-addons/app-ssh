@@ -192,7 +192,9 @@ async def test_bash(start_app: StartApp, ssh: Connect, *, share: bool) -> None:
     app = await start_app(options={"zsh": False, "share_sessions": share})
     await app.wait_until_ready()
     await type_in_web_terminal(app, WHO, r"root=42 in bash")
-    await ssh(app).type(WHO, r"root=42 in -?bash")
+    # Without a shared session, it's the login shell of the user, which has a dash
+    shell = "bash" if share else "-bash"
+    await ssh(app).type(WHO, rf"root=42 in {shell}")
 
 
 @pytest.mark.parametrize("level", ["debug", "trace"])
