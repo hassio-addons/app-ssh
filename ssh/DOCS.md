@@ -118,9 +118,8 @@ more severe level, e.g., `debug` also shows `info` messages. By default,
 the `log_level` is set to `info`, which is the recommended setting unless
 you are troubleshooting.
 
-Using `trace` or `debug` log levels puts the SSH and Terminal daemons into
-debug mode. While SSH is running in debug mode, it will be only able to
-accept one single connection at the time.
+Using `trace` or `debug` log levels also makes the SSH and Terminal daemons
+show more details.
 
 ### Option group `ssh`
 
